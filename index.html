@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcPro — Kalkulator Ilmiah, Finansial & Konverter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>CalcPro Suite</h1>
+        <p>Kalkulator ilmiah, diskon & cicilan, patungan tagihan, serta konverter satuan.</p>
+      </div>
+      <nav class="nav-tabs" aria-label="Mode Kalkulator">
+        <button type="button" class="active" data-tab="sci">Kalkulator Ilmiah</button>
+        <button type="button" data-tab="fin">Diskon, Cicilan & Patungan</button>
+        <button type="button" data-tab="conv">Konverter Satuan</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: ILMIAH -->
+    <section class="tab-panel active" id="tab-sci">
+      <div class="sci-layout">
+        <div class="card">
+          <div class="sci-bar">
+            <span>Shortcut: 0-9, + - * /, Enter, Backspace, Esc</span>
+            <button type="button" class="angle-toggle op" id="angleBtn" title="Ubah satuan sudut">DEG</button>
+          </div>
+
+          <div class="display-box">
+            <div class="expr-line" id="exprDisplay"></div>
+            <div class="result-line" id="resultDisplay">0</div>
+          </div>
+
+          <div class="sci-grid">
+            <button type="button" class="op" data-fn="sin">sin</button>
+            <button type="button" class="op" data-fn="cos">cos</button>
+            <button type="button" class="op" data-fn="tan">tan</button>
+            <button type="button" class="op" data-fn="log">log</button>
+            <button type="button" class="op" data-fn="ln">ln</button>
+
+            <button type="button" class="op" data-fn="sqrt">√x</button>
+            <button type="button" class="op" data-fn="sq">x²</button>
+            <button type="button" class="op" data-insert="**">xʸ</button>
+            <button type="button" class="op" data-insert="Math.PI">π</button>
+            <button type="button" class="op" data-insert="Math.E">e</button>
+          </div>
+
+          <div class="pad-grid">
+            <button type="button" class="danger" id="clearAllBtn">AC</button>
+            <button type="button" class="op" data-insert="(">(</button>
+            <button type="button" class="op" data-insert=")">)</button>
+            <button type="button" class="op" data-insert="/">÷</button>
+
+            <button type="button" data-insert="7">7</button>
+            <button type="button" data-insert="8">8</button>
+            <button type="button" data-insert="9">9</button>
+            <button type="button" class="op" data-insert="*">×</button>
+
+            <button type="button" data-insert="4">4</button>
+            <button type="button" data-insert="5">5</button>
+            <button type="button" data-insert="6">6</button>
+            <button type="button" class="op" data-insert="-">−</button>
+
+            <button type="button" data-insert="1">1</button>
+            <button type="button" data-insert="2">2</button>
+            <button type="button" data-insert="3">3</button>
+            <button type="button" class="op" data-insert="+">+</button>
+
+            <button type="button" id="backspaceBtn">⌫</button>
+            <button type="button" data-insert="0">0</button>
+            <button type="button" data-insert=".">.</button>
+            <button type="button" class="eq" id="equalsBtn">=</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="history-header">
+            <h2>Riwayat</h2>
+            <button type="button" class="danger" id="clearHistBtn" style="padding:6px 10px;font-size:0.78rem;">Hapus</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FINANSIAL & PATUNGAN -->
+    <section class="tab-panel" id="tab-fin">
+      <div class="tools-grid">
+        <div class="card">
+          <h2>Kalkulator Diskon & Pajak</h2>
+          <div class="field">
+            <label for="discPrice">Harga Awal (Rp)</label>
+            <input type="number" id="discPrice" value="250000" min="0" step="100" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="discPct1">Diskon 1 (%)</label>
+              <input type="number" id="discPct1" value="20" min="0" max="100" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="discPct2">Diskon Tambahan (%)</label>
+              <input type="number" id="discPct2" value="10" min="0" max="100" step="0.5" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="taxPct">Pajak / PPN (%)</label>
+            <input type="number" id="taxPct" value="11" min="0" max="100" step="0.5" />
+          </div>
+          <div class="out-box" id="discResult"></div>
+        </div>
+
+        <div class="card">
+          <h2>Simulasi Cicilan Bulanan</h2>
+          <div class="field">
+            <label for="loanAmount">Pokok Pinjaman / Harga (Rp)</label>
+            <input type="number" id="loanAmount" value="12000000" min="0" step="50000" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="loanRate">Bunga per Tahun (%)</label>
+              <input type="number" id="loanRate" value="8" min="0" max="100" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="loanMonths">Tenor (Bulan)</label>
+              <input type="number" id="loanMonths" value="12" min="1" max="360" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="loanType">Skema Bunga</label>
+            <select id="loanType">
+              <option value="flat">Flat (Rata per bulan)</option>
+              <option value="eff">Anuitas / Efektif</option>
+            </select>
+          </div>
+          <div class="out-box" id="loanResult"></div>
+        </div>
+
+        <div class="card">
+          <h2>Patungan Tagihan (Split Bill)</h2>
+          <div class="field">
+            <label for="billTotal">Total Tagihan Awal (Rp)</label>
+            <input type="number" id="billTotal" value="320000" min="0" step="1000" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="billService">Service / Pajak (%)</label>
+              <input type="number" id="billService" value="10" min="0" max="100" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="billPeople">Jumlah Orang</label>
+              <input type="number" id="billPeople" value="4" min="1" max="100" />
+            </div>
+          </div>
+          <div class="out-box" id="billResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KONVERTER SATUAN -->
+    <section class="tab-panel" id="tab-conv">
+      <div class="tools-grid">
+        <div class="card">
+          <h2>Konverter Panjang</h2>
+          <div class="field">
+            <label for="lenVal">Nilai</label>
+            <input type="number" id="lenVal" value="100" step="any" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="lenFrom">Dari</label>
+              <select id="lenFrom">
+                <option value="m">Meter (m)</option>
+                <option value="km" selected>Kilometer (km)</option>
+                <option value="cm">Sentimeter (cm)</option>
+                <option value="mm">Milimeter (mm)</option>
+                <option value="mi">Mil (mi)</option>
+                <option value="ft">Kaki (ft)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lenTo">Ke</label>
+              <select id="lenTo">
+                <option value="m" selected>Meter (m)</option>
+                <option value="km">Kilometer (km)</option>
+                <option value="cm">Sentimeter (cm)</option>
+                <option value="mm">Milimeter (mm)</option>
+                <option value="mi">Mil (mi)</option>
+                <option value="ft">Kaki (ft)</option>
+              </select>
+            </div>
+          </div>
+          <div class="out-box" id="lenResult"></div>
+        </div>
+
+        <div class="card">
+          <h2>Konverter Berat & Suhu</h2>
+          <div class="field">
+            <label for="wtVal">Nilai Berat</label>
+            <input type="number" id="wtVal" value="5" step="any" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="wtFrom">Dari</label>
+              <select id="wtFrom">
+                <option value="kg" selected>Kilogram (kg)</option>
+                <option value="g">Gram (g)</option>
+                <option value="mg">Miligram (mg)</option>
+                <option value="lb">Pound (lb)</option>
+                <option value="oz">Ounce (oz)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wtTo">Ke</label>
+              <select id="wtTo">
+                <option value="kg">Kilogram (kg)</option>
+                <option value="g" selected>Gram (g)</option>
+                <option value="mg">Miligram (mg)</option>
+                <option value="lb">Pound (lb)</option>
+                <option value="oz">Ounce (oz)</option>
+              </select>
+            </div>
+          </div>
+          <div class="out-box" id="wtResult"></div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+          <h2>Konverter Suhu</h2>
+          <div class="row-2">
+            <div class="field">
+              <label for="tempVal">Nilai Suhu</label>
+              <input type="number" id="tempVal" value="30" step="any" />
+            </div>
+            <div class="field">
+              <label for="tempUnit">Satuan Asal</label>
+              <select id="tempUnit">
+                <option value="c" selected>Celsius (°C)</option>
+                <option value="f">Fahrenheit (°F)</option>
+                <option value="k">Kelvin (K)</option>
+              </select>
+            </div>
+          </div>
+          <div class="out-box" id="tempResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      CalcPro Suite — Siap di-host langsung di GitHub Pages.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
